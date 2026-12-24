@@ -1,0 +1,12 @@
+{
+  "name": "LUARMOR \u2014 Lua Protection System",
+  "short_name": "LUARMOR",
+  "icons": [
+    { "src": "/luarmor-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/luarmor-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#050b16",
+  "background_color": "#050b16",
+  "display": "standalone",
+  "start_url": "/"
+}
