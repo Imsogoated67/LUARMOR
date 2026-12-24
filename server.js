@@ -40,6 +40,7 @@ const GUILDS_FILE = path.join(DATA_DIR, "guilds.json");
 const BROADCAST_FILE = path.join(DATA_DIR, "broadcast.json");
 const PREMIUM_FILE = path.join(DATA_DIR, "premium.json");
 const PREMIUM_KEYS_FILE = path.join(DATA_DIR, "premium_keys.json");
+const LOGIN_KEYS_FILE = path.join(DATA_DIR, "login_keys.json");
 const HWID_COOLDOWN_FILE = path.join(DATA_DIR, "hwid_cooldowns.json");
 const PAYMENTS_FILE = path.join(DATA_DIR, "payments.json");
 const COOKIES_FILE = path.join(DATA_DIR, "cookies.json");
@@ -316,6 +317,7 @@ const STORE_KEYS = {
   [GUILDS_FILE]: "guilds",
   [PREMIUM_FILE]: "premium",
   [PREMIUM_KEYS_FILE]: "premium_keys",
+  [LOGIN_KEYS_FILE]: "login_keys",
   [HWID_COOLDOWN_FILE]: "hwid_cooldowns",
   [OBF_USAGE_FILE]: "obf_usage",
   [BLACKLIST_FILE]: "blacklist",
@@ -331,6 +333,7 @@ const STORE_DEFAULTS = {
   guilds: [],
   premium: {},
   premium_keys: [],
+  login_keys: {},
   hwid_cooldowns: {},
   obf_usage: {},
   blacklist: [],
@@ -530,6 +533,8 @@ function writePremium(data) { return writeJSON(PREMIUM_FILE, data); }
 function readPremiumKeys() { return readJSON(PREMIUM_KEYS_FILE, []); }
 function isLuraphEnabled() { return true; }
 function writePremiumKeys(data) { return writeJSON(PREMIUM_KEYS_FILE, data); }
+function readLoginKeys() { const d = readJSON(LOGIN_KEYS_FILE, {}); return d && typeof d === "object" ? d : {}; }
+function writeLoginKeys(data) { return writeJSON(LOGIN_KEYS_FILE, data); }
 function readCooldowns() { return readJSON(HWID_COOLDOWN_FILE, {}); }
 function writeCooldowns(data) { return writeJSON(HWID_COOLDOWN_FILE, data); }
 
@@ -736,6 +741,7 @@ async function initPostgres() {
       ["guilds", GUILDS_FILE],
       ["premium", PREMIUM_FILE],
       ["premium_keys", PREMIUM_KEYS_FILE],
+      ["login_keys", LOGIN_KEYS_FILE],
       ["hwid_cooldowns", HWID_COOLDOWN_FILE],
       ["obf_usage", OBF_USAGE_FILE],
       ["blacklist", BLACKLIST_FILE],
@@ -5375,6 +5381,108 @@ app.get("/api/panels/count", requireInternalSecret, (req, res) => {
 
 // ==================== PREMIUM API ====================
 
+// ==================== LOGIN KEYS (32-digit, Discord /login) ====================
+app.post("/api/loginkey/create", requireInternalSecret, async (req, res) => {
+  try {
+    const amount = Math.max(1, Math.min(50, parseInt(req.body && req.body.amount, 10) || 1));
+    const durationMs = req.body && req.body.durationMs ? Number(req.body.durationMs) : null;
+    const createdBy = req.body && req.body.createdBy ? String(req.body.createdBy) : null;
+    const store = readLoginKeys();
+    const keys = [];
+    for (let i = 0; i < amount; i++) {
+      let key;
+      do { key = Array.from({ length: 32 }, () => String(crypto.randomInt(0, 10))).join(""); } while (store[key]);
+      store[key] = {
+        plan: "premium",
+        expiry: durationMs ? new Date(Date.now() + durationMs).toISOString() : null,
+        createdBy,
+        createdAt: new Date().toISOString(),
+        boundTo: null,
+        boundName: null,
+        boundAt: null,
+      };
+      keys.push(key);
+    }
+    if (!(await writeLoginKeys(store))) {
+      return res.status(500).json({ success: false, error: "could not save keys" });
+    }
+    res.json({ success: true, keys });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
+app.post("/api/loginkey/login", requireInternalSecret, async (req, res) => {
+  try {
+    const key = String((req.body && req.body.key) || "").trim();
+    const userId = String((req.body && req.body.userId) || "");
+    const username = String((req.body && req.body.username) || "");
+    if (!/^\d{32}$/.test(key)) return res.json({ success: false, error: "a login key is exactly 32 digits" });
+    if (!userId) return res.json({ success: false, error: "userId required" });
+    const store = readLoginKeys();
+    const entry = store[key];
+    if (!entry) return res.json({ success: false, error: "key not found" });
+    if (entry.expiry && new Date(entry.expiry) < new Date()) return res.json({ success: false, error: "key expired" });
+    if (entry.boundTo && String(entry.boundTo) !== userId) return res.json({ success: false, error: "key already bound to another account" });
+    if (!entry.boundTo) {
+      entry.boundTo = userId;
+      entry.boundName = username || null;
+      entry.boundAt = new Date().toISOString();
+    }
+    if (!(await writeLoginKeys(store))) return res.status(500).json({ success: false, error: "could not save binding" });
+    const premium = readPremium();
+    premium[userId] = { plan: entry.plan || "premium", expiry: entry.expiry || null, since: new Date().toISOString(), loginKey: key };
+    if (!(await writePremium(premium))) return res.status(500).json({ success: false, error: "could not save premium" });
+    res.json({ success: true, plan: premium[userId].plan, expiry: premium[userId].expiry });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
+app.post("/api/loginkey/logout", requireInternalSecret, async (req, res) => {
+  try {
+    const userId = String((req.body && req.body.userId) || "");
+    const premium = readPremium();
+    const entry = premium[userId];
+    if (!entry || !entry.loginKey) return res.json({ success: false });
+    delete premium[userId];
+    if (!(await writePremium(premium))) return res.status(500).json({ success: false, error: "could not save" });
+    res.json({ success: true });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
+app.get("/api/loginkey/status", requireInternalSecret, (req, res) => {
+  const userId = String(req.query.userId || "");
+  const premium = readPremium();
+  const entry = premium[userId] || null;
+  const active = Boolean(entry && (!entry.expiry || new Date(entry.expiry) > new Date()));
+  res.json({
+    loggedIn: active,
+    plan: entry ? entry.plan || "premium" : null,
+    expiry: entry ? entry.expiry || null : null,
+    keyMasked: entry && entry.loginKey ? `${String(entry.loginKey).slice(0, 8)}…${String(entry.loginKey).slice(-4)}` : null,
+  });
+});
+
+app.post("/api/loginkey/lookup", requireInternalSecret, (req, res) => {
+  const key = String((req.body && req.body.key) || "").trim();
+  const store = readLoginKeys();
+  const entry = store[key];
+  if (!entry) return res.json({ found: false });
+  res.json({
+    found: true,
+    entry: {
+      plan: entry.plan || "premium",
+      boundTo: entry.boundTo || null,
+      boundName: entry.boundName || null,
+      expiry: entry.expiry || null,
+      expired: entry.expiry ? new Date(entry.expiry) < new Date() : false,
+    },
+  });
+});
+
 app.get("/api/premium/status", requireInternalSecret, (req, res) => {
   const userId = req.query.userId;
   if (!userId) return res.status(400).json({ error: "userId required" });
@@ -6324,7 +6432,7 @@ app.get("/files/loaders/:id.lua", (req, res) => {
 
 // ==================== INTERNAL STORE SYNC (bot.js ↔ PostgreSQL) ====================
 const INTERNAL_STORE_NAMES = new Set([
-  "keys", "botconfig", "blacklist", "premium", "premium_keys",
+  "keys", "botconfig", "blacklist", "premium", "premium_keys", "login_keys",
   "hwid_cooldowns", "obf_usage", "guilds", "scripts", "bot_stats", "cookies",
   "broadcast",
 ]);
@@ -6337,6 +6445,7 @@ function storeFileFor(name) {
     bot_stats: BOT_STATS_FILE,
     premium: PREMIUM_FILE,
     premium_keys: PREMIUM_KEYS_FILE,
+    login_keys: LOGIN_KEYS_FILE,
     hwid_cooldowns: HWID_COOLDOWN_FILE,
     obf_usage: OBF_USAGE_FILE,
     guilds: GUILDS_FILE,
@@ -6701,7 +6810,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/engines", (req, res) => {
   res.json({
-    version: "1.17.0",
+    version: "1.18.0",
     count: Object.keys(OBF_MODES).length,
     engines: Object.values(OBF_MODES).map((m) => ({ id: m.id, name: m.name, desc: m.desc })),
   });
@@ -6711,7 +6820,7 @@ app.get("/api/status", (req, res) => {
   try {
     const db = readDB();
     res.json({
-      version: "1.17.0",
+      version: "1.18.0",
       ts: new Date().toISOString(),
       uptime_seconds: Math.floor(process.uptime()),
       scripts: db.length,
@@ -6728,7 +6837,16 @@ app.get("/api/status", (req, res) => {
 app.get("/updates", (req, res) => {
   const releases = [
     {
-      version: "1.17.0",
+      version: "1.18.0",
+      label: "LOGIN SYSTEM + FULL COMMAND SET",
+      items: [
+        "New login system: owners mint 32-digit login keys with /premiumkeygen, buyers run /login with one, and management commands unlock for that Discord account. /logout locks them again, /account shows your plan and expiry.",
+        "Full command set: /unwhitelist, /unblacklist, /massblacklist, /keygen, /redeem, /deletekey, /extendkey, /compensate, /resethwid (self-service), /force-hwidreset, /selectproject, /userinfo, /keystatus, /stats, /logs, /setmanagerrole, /setbuyerrole, /setup and /whitelistchannel.",
+        "Removed /whitelistrole, /changename and /changeprofile. /resetwhid is now /resethwid.",
+        "Everything is logged: staff can run /logs for the last 15 actions.",
+      ],
+    },
+    {
       label: "FAST SCRIPT UPLOADS",
       items: [
         "Big script uploads register instantly: the script appears in your list the moment the upload starts, with an Uploading badge until the bytes land.",
@@ -6738,7 +6856,7 @@ app.get("/updates", (req, res) => {
       ],
     },
     {
-      version: "1.17.0",
+      version: "1.18.0",
       label: "HUGE UPDATE \u00b7 @everyone",
       items: [
         "Everything is free forever: unlimited scripts, unlimited panels, unlimited obfuscation, no keys, no tickets.",
