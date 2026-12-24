@@ -1433,7 +1433,7 @@ const commands = [
     .setDescription("Set the channel used for whitelist messages")
     .addChannelOption(o => o.setName("channel").setDescription("Channel to use").addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement).setRequired(true)),
   new SlashCommandBuilder()
-    .setName("premiumkeygen")
+    .setName("genloginkey")
     .setDescription("Generate 32-digit login keys (owners only)")
     .addIntegerOption(o => o.setName("amount").setDescription("Number of login keys (1-50, default 1)").setMinValue(1).setMaxValue(50).setRequired(false))
     .addIntegerOption(o => o.setName("days").setDescription("Validity in days (0 = lifetime; default 0)").setMinValue(0).setMaxValue(3650).setRequired(false)),
@@ -3757,7 +3757,7 @@ ${sharedLoader}
       }
 
 
-      if (commandName === "premiumkeygen") {
+      if (commandName === "genloginkey") {
         if (!isOwnerId(interaction.user.id)) {
           return interaction.reply({ content: "❌ Owner only.", ephemeral: true }).catch(() => {});
         }
@@ -3773,10 +3773,10 @@ ${sharedLoader}
             return interaction.editReply({ content: "❌ The key service did not return a key. Try again." }).catch(() => {});
           }
           const durationText = durationMs ? `${days} day${days === 1 ? "" : "s"}` : "lifetime";
-          auditPush("premiumkeygen", `${amount} login key(s), ${durationText}`, interaction);
+          auditPush("genloginkey", `${amount} login key(s), ${durationText}`, interaction);
           return interaction.editReply({ content: `✅ **${amount}** login key(s) created (${durationText}). Each locks to the first Discord account that uses /login with it:\n${keys.map(k => `\`${k}\``).join("\n")}` }).catch(() => {});
         } catch (err) {
-          console.error(`❌ premiumkeygen failed: ${describeAxiosError(err)}`);
+          console.error(`❌ genloginkey failed: ${describeAxiosError(err)}`);
           return interaction.editReply({ content: "❌ Failed to generate login keys." }).catch(() => {});
         }
       }

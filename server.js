@@ -6810,7 +6810,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/engines", (req, res) => {
   res.json({
-    version: "1.18.0",
+    version: "1.18.1",
     count: Object.keys(OBF_MODES).length,
     engines: Object.values(OBF_MODES).map((m) => ({ id: m.id, name: m.name, desc: m.desc })),
   });
@@ -6820,7 +6820,7 @@ app.get("/api/status", (req, res) => {
   try {
     const db = readDB();
     res.json({
-      version: "1.18.0",
+      version: "1.18.1",
       ts: new Date().toISOString(),
       uptime_seconds: Math.floor(process.uptime()),
       scripts: db.length,
@@ -6837,13 +6837,14 @@ app.get("/api/status", (req, res) => {
 app.get("/updates", (req, res) => {
   const releases = [
     {
-      version: "1.18.0",
+      version: "1.18.1",
       label: "LOGIN SYSTEM + FULL COMMAND SET",
       items: [
-        "New login system: owners mint 32-digit login keys with /premiumkeygen, buyers run /login with one, and management commands unlock for that Discord account. /logout locks them again, /account shows your plan and expiry.",
+        "New login system: owners mint 32-digit login keys with /genloginkey, buyers run /login with one, and management commands unlock for that Discord account. /logout locks them again, /account shows your plan and expiry.",
         "Full command set: /unwhitelist, /unblacklist, /massblacklist, /keygen, /redeem, /deletekey, /extendkey, /compensate, /resethwid (self-service), /force-hwidreset, /selectproject, /userinfo, /keystatus, /stats, /logs, /setmanagerrole, /setbuyerrole, /setup and /whitelistchannel.",
         "Removed /whitelistrole, /changename and /changeprofile. /resetwhid is now /resethwid.",
         "Everything is logged: staff can run /logs for the last 15 actions.",
+        "Renamed /premiumkeygen to /genloginkey so the login-key generator is easy to find.",
       ],
     },
     {
