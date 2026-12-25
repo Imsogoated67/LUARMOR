@@ -4613,7 +4613,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .side-brand{display:flex;align-items:center;gap:10px;justify-content:flex-start;padding:4px 6px 14px;margin-bottom:10px;border-bottom:1px solid var(--line)}
 .side-brand img{display:none}
 .side-brand .lmark{width:38px;height:38px;flex:none;filter:drop-shadow(0 0 12px rgba(59,130,246,.55))}
-.brand-word{font-family:'Sora',sans-serif;font-style:italic;font-weight:800;letter-spacing:-.5px;background:linear-gradient(180deg,#fff 12%,#9db6e2 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-word{font-family:'Sora',sans-serif;font-style:italic;font-weight:800;letter-spacing:-.5px;color:#e9effb;text-shadow:0 1px 1px rgba(255,255,255,.28),0 2px 18px rgba(96,165,250,.4)}
 .side-brand .brand-word{font-size:20px}
 .side-nav{display:flex;flex-direction:column;gap:6px;flex:1}
 .side-nav a{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:13px;font-size:14px;font-weight:600;color:var(--mute);border:1px solid rgba(99,155,255,.09);background:rgba(255,255,255,.015);transition:all .16s}
@@ -4720,7 +4720,7 @@ function workspaceDock(active) {
 }
 
 // v1.20.0 dashboard UI: angular L mark + metallic wordmark, blue
-const LUARMOR_MARK_SVG = (s) => `<svg class="lmark" width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc2ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><g transform="skewX(-8)"><path d="M30 12 h46 l-9 27 h-18 v49 h-27 z" fill="url(#lmg)"/></g></svg>`;
+const LUARMOR_MARK_SVG = (s) => `<svg class="lmark" width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc2ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><g transform="skewX(-10)"><path d="M22 10 h50 v26 h-24 v54 h-26 z" fill="url(#lmg)"/></g></svg>`;
 
 function page({ req, title, active, body, script, bare, workspace = false }) {
   const user = req.session && req.session.user;
