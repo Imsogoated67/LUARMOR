@@ -4652,6 +4652,31 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
   .dash-grid,.feat-row{grid-template-columns:1fr}
 }
 
+/* ===== v1.20.0 ENFORCEMENT — beats the legacy pill top-bar rules ===== */
+.side{position:fixed!important;top:16px!important;left:16px!important;right:auto!important;bottom:16px!important;width:252px!important;height:auto!important;min-height:0!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:18px 14px!important;border-radius:22px!important;background:rgba(10,17,34,.66)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;border:1px solid rgba(99,155,255,.3)!important;border-right:1px solid rgba(99,155,255,.3)!important;box-shadow:0 0 44px rgba(59,130,246,.14),0 24px 70px rgba(2,8,20,.65)!important;overflow:auto!important;transform:none!important}
+.shell-main{margin-left:272px!important;padding-top:0!important}
+.side-brand{display:flex!important;align-items:center!important;gap:10px!important;padding:4px 6px 14px!important;margin:0 0 10px!important;border-bottom:1px solid rgba(99,155,255,.16)!important;flex:0 0 auto!important}
+.side-brand img{display:none!important}
+.side-brand .lmark{width:38px!important;height:38px!important;flex:none!important}
+.side-brand .brand-word{font-family:'Sora',sans-serif!important;font-style:italic!important;font-weight:800!important;font-size:20px!important;letter-spacing:-.5px!important;text-transform:none!important}
+.side-nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:6px!important;height:auto!important;min-height:0!important;padding:0!important;overflow:visible!important;flex:1 1 auto!important}
+.side-nav a{display:flex!important;align-items:center!important;gap:11px!important;padding:12px 14px!important;border-radius:13px!important;border:1px solid rgba(99,155,255,.09)!important;background:rgba(255,255,255,.015)!important;color:#8fa4c9!important;font-family:'Inter','Sora',sans-serif!important;font-size:14px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap!important;box-shadow:none!important;flex:none!important}
+.side-nav a svg{width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important}
+.side-nav a:hover{color:#eef3ff!important;background:rgba(99,155,255,.09)!important;border-color:rgba(99,155,255,.18)!important;box-shadow:none!important}
+.side-nav a.on{color:#fff!important;background:linear-gradient(135deg,#60a5fa,#2563eb)!important;border-color:transparent!important;box-shadow:0 10px 26px rgba(37,99,235,.4)!important}
+.side-sep{height:1px!important;background:rgba(99,155,255,.16)!important;margin:8px 4px!important}
+.side-user{display:flex!important;flex-direction:row!important;align-items:center!important;gap:9px!important;padding:12px 0 0!important;margin:8px 0 0!important;margin-left:0!important;border-top:1px solid rgba(99,155,255,.16)!important;border-left:0!important;border-right:0!important;border-bottom:0!important;background:transparent!important;box-shadow:none!important;flex:none!important;width:100%!important}
+.side-user .badge.prem{background:linear-gradient(135deg,#60a5fa,#2563eb)!important;color:#fff!important;border:0!important;border-radius:999px!important}
+.side-user .badge.free{background:transparent!important;color:#8fa4c9!important;border:1px solid rgba(99,155,255,.3)!important;border-radius:999px!important}
+.btn-gold{background:linear-gradient(135deg,#7db3ff,#2563eb)!important;color:#fff!important;border:0!important;border-radius:14px!important;box-shadow:0 10px 26px rgba(37,99,235,.35)!important}
+.btn-gold:hover{filter:brightness(1.08)}
+@media(max-width:900px){
+  .side{top:0!important;left:0!important;right:auto!important;bottom:0!important;width:280px!important;height:auto!important;border-radius:0!important;transform:translateX(-102%)!important;transition:transform .22s!important}
+  .side.open{transform:none!important}
+  .shell-main{margin-left:0!important;padding-top:0!important}
+  .dash-grid,.feat-row{grid-template-columns:1fr!important}
+}
+
 `;
 
 const SHARED_JS = `
