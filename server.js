@@ -4644,6 +4644,8 @@ ${bare ? "" : `<footer class="foot"><div class="wrap foot-in">
 </div>
 </div>
 <script>${SHARED_JS}${script || ""}</script>
+<style>html,body{background:#000!important}</style>
+<div aria-hidden="true" style="position:fixed;inset:0;background:#000;z-index:2147483647"></div>
 </body>
 </html>`;
 }
