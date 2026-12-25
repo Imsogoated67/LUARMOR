@@ -4538,6 +4538,63 @@ main.hm .v3-hero .v3-hero-l{width:100%!important;max-width:100%!important;margin
   .side-user{flex:0 0 auto!important;margin-left:auto!important}
 }
 @media(min-width:901px) and (max-width:1150px){.shell-main{padding-top:170px!important}}
+
+/* ===== LUARMOR BLUE GLASS UI (v1.19.0) — appended last, wins the stack ===== */
+:root{
+  --bg:#030509;--bg2:#05080f;
+  --panel:rgba(13,20,38,.72);--panel2:rgba(18,28,54,.78);
+  --line:rgba(110,160,255,.14);--line2:rgba(110,160,255,.30);
+  --gold:#5b9dff;--amber:#3b82f6;--violet:#3b82f6;--violet2:#60a5fa;--cyan:#7cc4ff;
+  --ink:#eef4ff;--mute:#9db3d6;--mute2:#647c9e;
+  --grad-gold:linear-gradient(135deg,#8fc3ff 0%,#3b82f6 55%,#1d4ed8 100%);
+  --grad-violet:linear-gradient(135deg,#93c5fd 0%,#3b82f6 55%,#1e40af 100%);
+  --shadow-glow:0 0 80px rgba(59,130,246,.18);
+  --grad-mesh:radial-gradient(1100px 640px at 85% -12%,rgba(59,130,246,.17),transparent 60%),radial-gradient(900px 700px at -8% 30%,rgba(96,165,250,.10),transparent 60%),radial-gradient(820px 520px at 50% 112%,rgba(59,130,246,.09),transparent 62%);
+}
+html,body{background:#030509!important}
+body{background-image:var(--grad-mesh);background-repeat:no-repeat;background-attachment:fixed;color:var(--ink)}
+::selection{background:rgba(59,130,246,.4)}
+/* sidebar: glass rail with pill items */
+.side{background:linear-gradient(180deg,rgba(10,14,26,.9),rgba(5,8,15,.9))!important;border-right:1px solid rgba(110,160,255,.14)!important}
+.side-brand{margin-bottom:10px}
+.side-nav{display:flex;flex-direction:column;gap:7px}
+.side-nav a{border-radius:12px;padding:11px 14px;background:rgba(255,255,255,.028);border:1px solid rgba(110,160,255,.12);color:#a9bde2;transition:all .16s}
+.side-nav a svg{stroke-width:2}
+.side-nav a:hover{background:rgba(59,130,246,.10);color:#fff;border-color:rgba(110,160,255,.30)}
+.side-nav a.on{background:linear-gradient(135deg,#4f8bff,#2258e6);color:#fff!important;border-color:transparent;box-shadow:0 8px 26px rgba(59,130,246,.36),inset 0 1px 0 rgba(255,255,255,.28)}
+.side-sep{background:rgba(110,160,255,.12)!important;margin:10px 2px}
+.side-user{border-top:1px solid rgba(110,160,255,.12)}
+/* buttons */
+.btn{border-radius:12px}
+.btn-gold{background:linear-gradient(135deg,#8fc3ff,#3b82f6 55%,#1d4ed8);color:#fff;box-shadow:0 10px 30px rgba(59,130,246,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-gold:hover{filter:brightness(1.08);box-shadow:0 14px 38px rgba(59,130,246,.45)}
+.btn-ghost{background:rgba(10,16,32,.6);border-color:rgba(110,160,255,.28);color:#dbe7ff}
+.btn-discord{background:linear-gradient(135deg,#7289ff,#5865f2)}
+.badge.prem{background:linear-gradient(135deg,#7cc4ff,#3b82f6);color:#fff;box-shadow:0 4px 14px rgba(59,130,246,.3)}
+/* glass panels and cards */
+.card,.box,.form,.stat,.sc,.plan,.workspace-panel,.db-card,.engine-card,.update-card,.profile-section,.profile-key-card,.modal,.term,.console-sec,.cta-band,.v3-band{background:linear-gradient(145deg,rgba(14,22,44,.88),rgba(7,11,22,.94));border-color:rgba(110,160,255,.18);border-radius:18px}
+.card::after,.workspace-panel::after{background:radial-gradient(circle,rgba(59,130,246,.16),transparent 70%)}
+.workspace-panel:before{background:linear-gradient(#5b9dff,transparent)}
+.panel-kicker{color:#7cb6ff}
+input,textarea,select{background:rgba(5,9,18,.9)!important;border-color:rgba(110,160,255,.22)!important;border-radius:10px!important;color:#eef4ff}
+input:focus,textarea:focus,select:focus{border-color:#5b9dff!important;box-shadow:0 0 0 3px rgba(59,130,246,.15)!important}
+/* hero */
+.hero:before{color:#6b8fc4}
+.hero h1 em{-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(105deg,#cfe5ff 4%,#7cb6ff 45%,#2f6bff 100%)}
+.hero-stats>div{border-right-color:rgba(110,160,255,.14)}
+.hero-stats{border-top-color:rgba(110,160,255,.18)}
+/* engine + misc cards */
+.engine-card{transition:border-color .18s,transform .18s}
+.engine-card:hover{border-color:rgba(110,160,255,.4)}
+.engine-tag{background:rgba(59,130,246,.14);color:#9cc8ff;border-color:rgba(110,160,255,.3)}
+/* ticker + footer */
+.ticker{border-color:rgba(110,160,255,.16)}
+.foot{border-top-color:rgba(110,160,255,.13)}
+.foot-in a:hover{color:#7cb6ff}
+/* topbar (mobile) */
+.topbar{background:rgba(6,9,17,.92);border-bottom:1px solid rgba(110,160,255,.14)}
+/* blackouts of legacy gold/violet leftovers */
+.side-nav a.on[style],.side a[style]{color:inherit}
 `;
 
 const SHARED_JS = `
@@ -4644,11 +4701,6 @@ ${bare ? "" : `<footer class="foot"><div class="wrap foot-in">
 </div>
 </div>
 <script>${SHARED_JS}${script || ""}</script>
-<style>
-html,body{background:#000!important}
-html body *{display:none!important}
-html body::after{content:"";position:fixed;inset:0;background:#000;z-index:2147483647}
-</style>
 </body>
 </html>`;
 }
@@ -6815,7 +6867,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/engines", (req, res) => {
   res.json({
-    version: "1.18.1",
+    version: "1.19.0",
     count: Object.keys(OBF_MODES).length,
     engines: Object.values(OBF_MODES).map((m) => ({ id: m.id, name: m.name, desc: m.desc })),
   });
@@ -6825,7 +6877,7 @@ app.get("/api/status", (req, res) => {
   try {
     const db = readDB();
     res.json({
-      version: "1.18.1",
+      version: "1.19.0",
       ts: new Date().toISOString(),
       uptime_seconds: Math.floor(process.uptime()),
       scripts: db.length,
@@ -6841,6 +6893,16 @@ app.get("/api/status", (req, res) => {
 
 app.get("/updates", (req, res) => {
   const releases = [
+    {
+      version: "1.19.0",
+      label: "BLUE GLASS UI",
+      items: [
+        "A completely new design across every page: near-black background, glass panels with glowing blue borders, and electric-blue gradient buttons.",
+        "The sidebar is now a glass rail with pill-shaped navigation, and the active page lights up in a blue gradient.",
+        "The Luarmor logo and icons are recolored from purple to electric blue to match.",
+        "The temporary black screen is gone and the site is fully visible again.",
+      ],
+    },
     {
       version: "1.18.1",
       label: "LOGIN SYSTEM + FULL COMMAND SET",
