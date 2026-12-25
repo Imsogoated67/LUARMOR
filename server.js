@@ -4595,6 +4595,63 @@ input:focus,textarea:focus,select:focus{border-color:#5b9dff!important;box-shado
 .topbar{background:rgba(6,9,17,.92);border-bottom:1px solid rgba(110,160,255,.14)}
 /* blackouts of legacy gold/violet leftovers */
 .side-nav a.on[style],.side a[style]{color:inherit}
+/* ===== LUARMOR DASHBOARD UI (v1.20.0) — mockup rebuild, blue ===== */
+:root{
+  --bg:#04060d;--ink:#eef3ff;--mute:#8fa4c9;
+  --line:rgba(99,155,255,.16);--line2:rgba(99,155,255,.3);
+  --gold:#60a5fa;--blue:#3b82f6;--cyan:#38bdf8;
+  --grad-gold:linear-gradient(135deg,#7db3ff,#2563eb);
+  --panel:rgba(12,19,38,.72);
+}
+html,body{background:#04060d;color:var(--ink)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(900px 520px at -8% -12%,rgba(59,130,246,.18),transparent 62%),
+  radial-gradient(760px 460px at 108% 6%,rgba(37,99,235,.14),transparent 62%),
+  radial-gradient(720px 420px at 46% 118%,rgba(56,189,248,.1),transparent 62%)}
+.shell,.shell-main{position:relative;z-index:1}
+.side{top:16px;left:16px;bottom:16px;width:252px;border-radius:22px;background:rgba(10,17,34,.66);backdrop-filter:blur(18px);border:1px solid rgba(99,155,255,.3);box-shadow:0 0 44px rgba(59,130,246,.14),0 24px 70px rgba(2,8,20,.65);padding:18px 14px;overflow:auto}
+.side-brand{display:flex;align-items:center;gap:10px;justify-content:flex-start;padding:4px 6px 14px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.side-brand img{display:none}
+.side-brand .lmark{width:38px;height:38px;flex:none;filter:drop-shadow(0 0 12px rgba(59,130,246,.55))}
+.brand-word{font-family:'Sora',sans-serif;font-style:italic;font-weight:800;letter-spacing:-.5px;background:linear-gradient(180deg,#fff 12%,#9db6e2 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.side-brand .brand-word{font-size:20px}
+.side-nav{display:flex;flex-direction:column;gap:6px;flex:1}
+.side-nav a{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:13px;font-size:14px;font-weight:600;color:var(--mute);border:1px solid rgba(99,155,255,.09);background:rgba(255,255,255,.015);transition:all .16s}
+.side-nav a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side-nav a:hover{color:var(--ink);background:rgba(99,155,255,.09);border-color:rgba(99,155,255,.18)}
+.side-nav a.on{color:#fff;background:linear-gradient(135deg,#60a5fa,#2563eb);border-color:transparent;box-shadow:0 10px 26px rgba(37,99,235,.4)}
+.side-sep{height:1px;background:var(--line);margin:8px 4px}
+.side-user{border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+.hero-lockup{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 0 6px}
+.hero-lockup .lmark{width:96px;height:96px;filter:drop-shadow(0 0 34px rgba(59,130,246,.5))}
+.brand-word.big{font-size:clamp(44px,7vw,72px);margin-top:10px}
+.hero-lockup .welcome-back{margin-top:14px;color:var(--mute)}
+.hero-lockup .hm-lead{margin-top:12px;color:var(--mute);max-width:560px}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:960px;margin:30px auto 0}
+.dash-upload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:250px;padding:30px;border-radius:22px;background:var(--panel);backdrop-filter:blur(14px);border:1.5px dashed rgba(99,155,255,.4);box-shadow:0 18px 50px rgba(2,8,20,.5);color:var(--ink);text-decoration:none;transition:all .18s}
+.dash-upload:hover{border-color:#60a5fa;box-shadow:0 18px 50px rgba(2,8,20,.5),0 0 40px rgba(59,130,246,.25);transform:translateY(-2px)}
+.dz-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(96,165,250,.2),rgba(37,99,235,.25));border:1px solid rgba(99,155,255,.35);color:#7db3ff}
+.dz-icon svg{width:26px;height:26px}
+.dash-upload h3{font-family:'Sora',sans-serif;font-size:20px;margin:6px 0 0}
+.dash-upload p{margin:0;color:var(--mute);font-size:14px}
+.dash-create{display:flex;flex-direction:column;gap:12px;min-height:250px;padding:30px;border-radius:22px;background:var(--panel);backdrop-filter:blur(14px);border:1px solid rgba(99,155,255,.22);box-shadow:0 18px 50px rgba(2,8,20,.5)}
+.dz-label{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:1px}
+.dz-input{flex:1;min-height:52px;border-radius:14px;border:1px solid rgba(99,155,255,.28);background:rgba(4,8,18,.6);color:var(--ink);padding:0 16px;font-size:16px;font-family:inherit}
+.dz-input:focus{outline:none;border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+.dz-btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font-size:16px;font-weight:700}
+.feat-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:960px;margin:18px auto 46px}
+.feat-card{display:block;padding:24px;border-radius:22px;background:var(--panel);backdrop-filter:blur(14px);border:1px solid rgba(99,155,255,.2);box-shadow:0 18px 50px rgba(2,8,20,.5);color:var(--ink);text-decoration:none;transition:all .18s}
+.feat-card:hover{border-color:rgba(99,155,255,.45);transform:translateY(-2px);box-shadow:0 18px 50px rgba(2,8,20,.5),0 0 36px rgba(59,130,246,.2)}
+.fc-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(96,165,250,.14);border:1px solid rgba(99,155,255,.3);color:#7db3ff;margin-bottom:12px}
+.fc-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.feat-card h3{font-family:'Sora',sans-serif;font-size:19px;margin:0 0 6px}
+.feat-card p{margin:0;color:var(--mute);font-size:14px}
+@media(max-width:900px){
+  .side{top:0;left:0;bottom:0;width:270px;border-radius:0;border:none;transform:translateX(-102%);transition:transform .22s}
+  .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
+  .dash-grid,.feat-row{grid-template-columns:1fr}
+}
+
 `;
 
 const SHARED_JS = `
@@ -4637,6 +4694,9 @@ function workspaceDock(active) {
   return `<nav class="workspace-dock" aria-label="Workspace tabs">${workspaceNavItems(active)}</nav>`;
 }
 
+// v1.20.0 dashboard UI: angular L mark + metallic wordmark, blue
+const LUARMOR_MARK_SVG = (s) => `<svg class="lmark" width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc2ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><g transform="skewX(-8)"><path d="M30 12 h46 l-9 27 h-18 v49 h-27 z" fill="url(#lmg)"/></g></svg>`;
+
 function page({ req, title, active, body, script, bare, workspace = false }) {
   const user = req.session && req.session.user;
   const prem = user ? isPremium(user.id) : false;
@@ -4655,6 +4715,7 @@ function page({ req, title, active, body, script, bare, workspace = false }) {
     "/admin/servers": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>',
     "/admin/payments": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
     "/admin/dashboard": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-3Z"/></svg>',
+    [BOT_INVITE]: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M3 21c.8-4.1 3.5-6 6-6s5.2 1.9 6 6"/><path d="M18 7v4M16 9h4"/></svg>',
   };
   const link = (href, label, key) => `<a href="${href}"${active === key ? ' class="on"' : ""}>${SIDE_ICONS[href] || ""}<span>${label}</span></a>`;
   const right = user
@@ -4677,17 +4738,18 @@ ${FONTS}
 <body${workspace ? ' class="workspace-page"' : ""}>
 <div class="shell${noSide ? " no-side" : ""}">
 ${noSide ? "" : `<aside class="side" id="navLinks">
-  <a class="side-brand" href="/" aria-label="LUARMOR home"><img src="/luarmor-logo.png" alt="LUARMOR Lua Whitelisting"></a>
+  <a class="side-brand" href="/" aria-label="LUARMOR home">${LUARMOR_MARK_SVG(40)}<span class="brand-word">Luarmor</span></a>
   <nav class="side-nav">
-    ${link("/", "Home", "home")}
-    ${link("/dashboard", "Workspace", "dashboard")}
+    <a href="${BOT_INVITE}" target="_blank" rel="noopener">${SIDE_ICONS[BOT_INVITE] || ""}<span>Invite Bot</span></a>
+    ${link("/dashboard", "Dashboard", "dashboard")}
+    ${link("/obf", "Obfuscator", "obf")}
+    ${isAdminUser ? link("/admin/sources", "Sources", "sources") : ""}
     ${user ? link("/profile", "Profile", "profile") : ""}
-    ${link("/obf", "Protection lab", "obf")}
     ${user ? link("/free", "Free", "free") : ""}
-    ${link("/updates", "LUARMOR Updates", "updates")}
-    ${isAdminUser ? `<div class="side-sep"></div>${link("/admin/sources", "Player Source", "sources")}${link("/admin/servers", "Bot Servers", "servers")}${link("/admin/payments", "Payments", "payments")}${link("/admin/dashboard", "Admin", "admin")}` : ""}
+    ${link("/updates", "Updates", "updates")}
+    ${isAdminUser ? `<div class="side-sep"></div>${link("/admin/servers", "Bot Servers", "servers")}${link("/admin/payments", "Payments", "payments")}${link("/admin/dashboard", "Admin", "admin")}` : ""}
     <div class="side-sep"></div>
-    <a href="${DISCORD_INVITE}" target="_blank" rel="noopener">Discord</a>
+    ${link(DISCORD_INVITE, "Discord", "discord")}
   </nav>
   <div class="side-user">${right}</div>
 </aside>`}
@@ -6759,115 +6821,42 @@ app.get("/", (req, res) => {
 
   const body = `
 <main class="wrap hm">
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>NEW ENGINES LIVE: VORTEX SPIRAL &nbsp;•&nbsp; ECLIPSE VEIL &nbsp;•&nbsp; PRISM CASCADE &nbsp;•&nbsp; NEW: LUARMOR CODE · AI CODE GENERATOR &nbsp;•&nbsp; IRON SHROUD &nbsp;•&nbsp; PHANTOM CHAIN &nbsp;•&nbsp; ONYX LATTICE &nbsp;•&nbsp; HELIX CIPHER &nbsp;•&nbsp; QUASAR DRIFT &nbsp;•&nbsp; OBSIDIAN VAULT &nbsp;•&nbsp; NEBULA SPLIT &nbsp;•&nbsp; VOID GLASS &nbsp;•&nbsp; KEYS · HWID LOCK · DISCORD DELIVERY &nbsp;•&nbsp; </span><span>NEW ENGINES LIVE: VORTEX SPIRAL &nbsp;•&nbsp; ECLIPSE VEIL &nbsp;•&nbsp; PRISM CASCADE &nbsp;•&nbsp; NEW: LUARMOR CODE · AI CODE GENERATOR &nbsp;•&nbsp; IRON SHROUD &nbsp;•&nbsp; PHANTOM CHAIN &nbsp;•&nbsp; ONYX LATTICE &nbsp;•&nbsp; HELIX CIPHER &nbsp;•&nbsp; QUASAR DRIFT &nbsp;•&nbsp; OBSIDIAN VAULT &nbsp;•&nbsp; NEBULA SPLIT &nbsp;•&nbsp; VOID GLASS &nbsp;•&nbsp; KEYS · HWID LOCK · DISCORD DELIVERY &nbsp;•&nbsp; </span></div></div>
-  <section class="v3-hero">
-    <div class="v3-hero-l">
-      <div class="sticker">NEW ENGINES LIVE</div>
-      <div class="hm-kicker">LUARMOR · Lua Protection Workspace</div>
-      ${user ? `<div class="welcome-back">Welcome back, <b>${escapeHtml(user.username)}</b></div>` : ""}
-      <h1 class="hm-title">Ship Lua scripts.<br><em>Keep the source yours.</em></h1>
-      <p class="hm-lead">Encrypted source storage, device-bound keys, Discord delivery and a protection lab that tells you what to fix before you ship.</p>
-      <div class="hm-cta">
-        <a class="btn btn-gold" href="${user ? "/dashboard" : "/login"}">${user ? "Open dashboard" : "Get started free"}</a>
-        <a class="btn btn-discord" href="${BOT_INVITE}" target="_blank" rel="noopener">Invite bot</a>
-      </div>
-    </div>
-
+  <section class="hero-lockup">
+    ${LUARMOR_MARK_SVG(100)}
+    <div class="brand-word big">Luarmor</div>
+    ${user ? `<div class="welcome-back">Welcome back, <b>${escapeHtml(user.username)}</b></div>` : `<p class="hm-lead">Upload your script, lock it to keys and devices, and ship it from your Discord.</p>`}
   </section>
-<section class="v3-strip">
-    <div><b>${nScripts}</b><span>scripts protected</span></div>
-    <div><b>${nUsers}</b><span>developers</span></div>
-    <div><b>${nKeys}</b><span>keys issued</span></div>
-    <div><b>${nGuilds}</b><span>Discord servers</span></div>
-  </section>
-
-  <section class="section engines-sec">
-    <div class="hm-kicker">THE ENGINES</div>
-    <h2 class="hm-h2">Eleven engines to seal a script.</h2>
-    <div class="engines-row">
-      <div class="engine-card"><span class="engine-tag">V1.8.0 ENGINE</span><h3>Vortex Spiral</h3><p>Bytes wind into rings of 48; each ring spins on a hidden rotation, then every byte seals with an XOR key and additive drift keyed to its original position.</p></div>
-      <div class="engine-card"><span class="engine-tag">V1.8.0 ENGINE</span><h3>Eclipse Veil</h3><p>Every real byte hides on the even lane between random decoy bytes. The loader reads only the even lane; the odd lane is pure noise.</p></div>
-      <div class="engine-card"><span class="engine-tag">V1.8.0 ENGINE</span><h3>Prism Cascade</h3><p>Every byte is bit-rotated by a hidden amount from a 32-byte key, then masked by a second key lane. Pure arithmetic, no bit library needed.</p></div>
-      <div class="engine-card"><span class="engine-tag">V1.5.0 ENGINE</span><h3>Obsidian Vault</h3><p>Dual-layer seal: a fixed-key XOR table locked under a rolling additive cipher, chunked into base64 pieces. Small builds, fast startup.</p></div>
-      <div class="engine-card"><span class="engine-tag">V1.5.0 ENGINE</span><h3>Nebula Split</h3><p>Your script is cut into random-size shards, every shard sealed with its own cipher, then shuffled. No two builds come out the same.</p></div>
-      <div class="engine-card"><span class="engine-tag">V1.5.0 ENGINE</span><h3>Void Glass</h3><p>A numeric byte vault with randomized decoy cells between real bytes and shuffled slots. A raw dump reads as pure noise.</p></div>
-      <div class="engine-card"><span class="engine-tag">V1.7.0 ENGINE</span><h3>Iron Shroud</h3><p>Every 64-byte block carries its own XOR key under a rolling multiplicative cipher, padded with random decoy bytes. Raw dumps read as junk.</p></div>
-      <div class="engine-card"><span class="engine-tag">V1.7.0 ENGINE</span><h3>Phantom Chain</h3><p>Each byte locks to the one before it with a rolling key and the chunks ship shuffled. Cut one link and the chain collapses.</p></div>
-      <div class="engine-card"><span class="engine-tag">V1.7.0 ENGINE</span><h3>Onyx Lattice</h3><p>A shuffled 256-entry substitution box rotates on a hidden key per 64-byte block, over a parity-split dual-cipher stream. Two ciphers, one lattice.</p></div>
-      <div class="engine-card"><span class="engine-tag">V1.7.0 ENGINE</span><h3>Helix Cipher</h3><p>Each 32-byte block is wound on a hidden stride, then sealed with a rolling XOR keystream and additive drift. Unwind it without the key and you get noise.</p></div>
-      <div class="engine-card"><span class="engine-tag">V1.7.0 ENGINE</span><h3>Quasar Drift</h3><p>Four alternating affine ciphers drift across the script while random decoy streams pad both ends. The payload hides inside a bigger lie.</p></div>
+  <section class="dash-grid">
+    <a class="dash-upload" href="${user ? "/dashboard" : "/login"}">
+      <div class="dz-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5m0 0 4 4m-4-4-4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+      <h3>Upload File</h3>
+      <p>Drop your .lua script here to protect it</p>
+    </a>
+    <div class="dash-create">
+      <label class="dz-label">File Name</label>
+      <input class="dz-input" type="text" placeholder="my-script.lua" aria-label="File name">
+      <a class="btn btn-gold dz-btn" href="${user ? "/dashboard" : "/login"}">Create Script</a>
     </div>
   </section>
-
-  <section class="console-sec">
-    <div class="console-grid">
-      <div class="term" aria-label="Example loader session">
-        <div class="term-bar"><s></s><s></s><s></s><span>LAB / DELIVERY TRACE</span></div>
-        <div class="term-body">
-          <span class="ln"><span class="c">-- buyer-side loader</span></span>
-          <span class="ln"><span class="k">script_key</span> = <span class="s">"YOUR_KEY"</span></span>
-          <span class="ln"><span class="k">loadstring</span>(game:<span class="k">HttpGet</span>(<span class="s">"${escapeHtml(base)}/api/loader/3fa9…e1.lua"</span>))()</span>
-          <span class="ln"><span class="c">-- LUARMOR verification pipeline</span></span>
-          <span class="ln"><span class="ok">✓</span> key valid, not expired</span>
-          <span class="ln"><span class="ok">✓</span> HWID matches the bound device</span>
-          <span class="ln"><span class="ok">✓</span> source delivered, webhook sent</span>
-        </div>
-      </div>
-      <div class="console-stats">
-        <div><b>${nScripts}</b><span>scripts protected</span></div>
-        <div><b>${nUsers}</b><span>developers</span></div>
-        <div><b>${nKeys}</b><span>keys issued</span></div>
-        <div><b>${nGuilds}</b><span>Discord servers</span></div>
-      </div>
-    </div>
+  <section class="feat-row">
+    <a class="feat-card" href="/obf">
+      <div class="fc-icon"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3.4 8.6 7 10 3.6-1.4 7-5 7-10V6l-7-3Z"/></svg></div>
+      <h3>Obfuscator</h3><p>${Object.keys(OBF_MODES).length} sealing engines, one-click runs and instant loaders.</p>
+    </a>
+    <a class="feat-card" href="${user && isAdminId(user.id) ? "/admin/sources" : "/obf"}">
+      <div class="fc-icon"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></div>
+      <h3>Sources</h3><p>Every script you protect, stored encrypted behind keys and HWID lock.</p>
+    </a>
   </section>
-
-
-
-  <section class="section">
-    <div class="hm-kicker" style="margin-bottom:10px">HOW IT RUNS</div>
-    <h2 class="hm-h2">From upload to first sale</h2>
-    <div class="v3-steps" style="margin-top:26px">
-      <div><i>1</i><div><h3>Upload your script</h3><p>Log in with Discord and paste or upload your .lua file. Free accounts can protect ${SCRIPT_LIMIT.free} scripts.</p></div></div>
-      <div><i>2</i><div><h3>Set up your server</h3><p>Invite the bot, run <span class="mono">/setpanel</span>, then whitelist buyers or generate keys.</p></div></div>
-      <div><i>3</i><div><h3>Buyers run the loader</h3><p>They press Get Script on the panel, run the loader, and the key and device checks happen automatically.</p></div></div>
-    </div>
-  </section>
-
-  <section class="section" id="features">
-    <div class="hm-kicker" style="margin-bottom:10px">THE STACK</div>
-    <h2 class="hm-h2">Everything a script seller needs, nothing they don't.</h2>
-    <p class="hm-sub">Upload once on the web, then sell and support from your Discord server.</p>
-    <div class="v3-spec">
-      <div><i>01</i><div><h3>Source stays on the server</h3><p>Buyers load your script through a protected loader. They never get the raw file.</p></div></div>
-      <div><i>02</i><div><h3>Keys and HWID lock</h3><p>Every key binds to the first device that uses it. Wrong device, expired key, or no key and the player is kicked.</p></div></div>
-      <div><i>03</i><div><h3>Discord control panel</h3><p>Post a panel with Redeem Key, Get Script, Get Role, Reset HWID and Stats buttons. Whitelist users or whole roles with a slash command.</p></div></div>
-      <div><i>04</i><div><h3>Execution webhooks</h3><p>Get a Discord message every time your script runs: who, which key, which device.</p></div></div>
-      <div><i>05</i><div><h3>Blacklists and free mode</h3><p>Block abusers in one command. Premium can also blacklist roles or open a script to everyone for a launch.</p></div></div>
-      <div><i>06</i><div><h3>Self-service HWID reset</h3><p>Buyers reset their own device with a cooldown, so you stop answering the same ticket. Every reset is logged, rate-limited and visible in your dashboard.</p></div></div>
-    </div>
-  </section>
-
-
-  <section class="v3-band">
-    <div><h2>LUARMOR Code is live</h2><p>Describe what you need, get complete working code. A chain of AI providers rotates automatically when one is busy.</p></div>
-    <a class="btn btn-gold" href="/codegen">Open the code generator</a>
-  </section>
-
-  <section class="v3-band">
-    <div><h2>Need more room?</h2><p>Premium gives you ${SCRIPT_LIMIT.premium} scripts, ${10} panels, free mode and more. Redeem a key in seconds.</p></div>
-    <a class="btn btn-gold" href="/redeem">Redeem a key</a>
-  </section>
-
 </main>`;
 
-  res.send(page({ req, title: "THE LAB — Lua Protection System", active: "home", body }));
+  res.send(page({ req, title: "THE LAB — Lua Protection System", active: "dashboard", body }));
 });
 
 
 app.get("/api/engines", (req, res) => {
   res.json({
-    version: "1.19.0",
+    version: "1.20.0",
     count: Object.keys(OBF_MODES).length,
     engines: Object.values(OBF_MODES).map((m) => ({ id: m.id, name: m.name, desc: m.desc })),
   });
@@ -6877,7 +6866,7 @@ app.get("/api/status", (req, res) => {
   try {
     const db = readDB();
     res.json({
-      version: "1.19.0",
+      version: "1.20.0",
       ts: new Date().toISOString(),
       uptime_seconds: Math.floor(process.uptime()),
       scripts: db.length,
@@ -6894,7 +6883,7 @@ app.get("/api/status", (req, res) => {
 app.get("/updates", (req, res) => {
   const releases = [
     {
-      version: "1.19.0",
+      version: "1.20.0",
       label: "BLUE GLASS UI",
       items: [
         "A completely new design across every page: near-black background, glass panels with glowing blue borders, and electric-blue gradient buttons.",
